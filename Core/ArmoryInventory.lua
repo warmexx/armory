@@ -582,8 +582,11 @@ function Armory:SetContainer(id)
     -- Make sure money gets updated
     self:GetMoney();
 
-    dirty.player = dirty.player or self:IsPlayerSelected();
-    dirty.account = self:IsPlayerSelected();
+    if ( IsAccountContainer(id) ) then
+        dirty.account = true;
+    else
+        dirty.player = dirty.player or self:IsPlayerSelected();
+    end
 
     if ( not self:HasInventory() ) then
         dbEntry:SetValue(container, nil);

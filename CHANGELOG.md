@@ -5,6 +5,7 @@ Thanks for using Armory. You can show your appreciation and support future devel
 
 ## v20.0.1
 - Fixes hiding the minimap button when Titan Panel is loaded, which no longer worked since Titan Panel's restructuring
+- Fixes the Warband tab of the inventory, which could stay empty until you expanded or collapsed the headers (Retail)
 - Stores characters under Forever instead of per realm, because Blizzard no longer gives the realm name; characters stored under the old realm are moved, so they no longer appear twice in the character list (WoW Forever)
 
 ## v20.0.0
