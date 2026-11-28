@@ -48,7 +48,7 @@ if ( not Armory ) then
         title = ARMORY_TITLE,
         version = C_AddOns.GetAddOnMetadata("Armory", "Version"),
         -- per family: the SavedVariables of Classic have their own history
-        dbVersion = (isVanilla or isTBC) and 3 or 54,
+        dbVersion = (isVanilla or isTBC) and 3 or 55,
         interface = _G.GetBuildInfo(),
 
         isMainline = isRetail or isForever,
@@ -483,7 +483,8 @@ function Armory:Init()
     self.settingsLocalDbEntry = nil;
     self.sharedDbEntry = nil;
     self.selectedDbBaseEntry = nil;
-    self.playerRealm = _G.GetRealmName();
+    -- Forever has no realm names
+    self.playerRealm = self.isForever and "Forever" or _G.GetRealmName();
     self.player = _G.UnitName("player");
     if ( self.isForever ) then
         -- Forever: a character is identified by name and surname (regional unique names)
@@ -494,7 +495,7 @@ function Armory:Init()
         end
     end
     self.playerDbBaseEntry = nil;
-    self.characterRealm = _G.GetRealmName();
+    self.characterRealm = self.playerRealm;
     self.character = nil;
     self.selectedPet = nil;
     self.profiles = {};
@@ -592,6 +593,14 @@ function Armory:InitDb()
     self.dbLoaded = true;
 end
 
+local function LastUpdated(data)
+    if ( not data ) then
+        return 0;
+    end
+    local _, timestamp = ArmoryDbEntry:new(data):GetValue("Played");
+    return tonumber(timestamp) or 0;
+end
+
 function Armory:IsDbCompatible()
     local dbEntry = self.settingsDbEntry;
     local dbVersion = dbEntry:GetValue("DbVersion");
@@ -682,6 +691,44 @@ function Armory:IsDbCompatible()
             for _, v in pairs(ArmoryShared) do
                 if ( v.Talents ) then
                     v.Talents = nil;
+                end
+            end
+
+            upgraded = true;
+
+        -- convert from 54 to 55
+        elseif ( dbVersion == 54 ) then
+            -- Forever no longer gives realm names: all realms go to "Forever", where the last updated character wins
+            if ( self.isForever ) then
+                local realm = self.playerRealm;
+                ArmoryDB[realm] = ArmoryDB[realm] or {};
+                for oldRealm, characters in pairs(ArmoryDB) do
+                    if ( oldRealm ~= realm ) then
+                        for character, data in pairs(characters) do
+                            if ( LastUpdated(data) >= LastUpdated(ArmoryDB[realm][character]) ) then
+                                ArmoryDB[realm][character] = data;
+                            end
+                        end
+                        ArmoryDB[oldRealm] = nil;
+                    end
+                end
+
+                local perCharacter = ArmorySettings.PerCharacter;
+                if ( perCharacter ) then
+                    perCharacter[realm] = perCharacter[realm] or {};
+                    for oldRealm, characters in pairs(perCharacter) do
+                        if ( oldRealm ~= realm ) then
+                            for character, settings in pairs(characters) do
+                                perCharacter[realm][character] = perCharacter[realm][character] or settings;
+                            end
+                            perCharacter[oldRealm] = nil;
+                        end
+                    end
+                end
+
+                local _, lastCharacter = self:Setting("PaperDoll", "LastViewed");
+                if ( lastCharacter ) then
+                    self:Setting("PaperDoll", "LastViewed", realm, lastCharacter);
                 end
             end
 
@@ -1141,7 +1188,7 @@ function Armory:ProfileExists(profile)
 end
 
 function Armory:LoadProfile(realm, character)
-    realm = realm or _G.GetRealmName();
+    realm = realm or self.playerRealm;
     character = character or self.player;
 
     self:SetPaperDollLastViewed(realm, nil);

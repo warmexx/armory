@@ -716,7 +716,7 @@ function ArmoryFrameSelectCharacter(profile)
     if ( not ArmoryFrame:IsShown() ) then
         local text = profile.character;
         if ( table.getn(Armory:RealmList()) > 1 ) then
-            if ( profile.realm == GetRealmName() ) then
+            if ( profile.realm == Armory.playerRealm ) then
                 text = text..RED_FONT_COLOR_CODE;
             end
             text = text.." ("..profile.realm..")";

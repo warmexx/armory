@@ -79,10 +79,19 @@ function AGB:Db()
     local refresh = (self.realm ~= realm or self.guild ~= guild);
 
     if ( realm and not self.realmChecked ) then
-        local connected = Armory:GetConnectedRealms() or { GetRealmName() };
+        local connected = Armory:GetConnectedRealms() or { Armory.playerRealm };
         for _, connectedRealm in ipairs(connected) do
             Convert(self:GetRealm(connectedRealm), realm);
             AgbDBRealms[connectedRealm] = realm;
+        end
+        if ( Armory.isForever ) then
+            local oldRealms = {};
+            for oldRealm in pairs(AgbDB) do
+                table.insert(oldRealms, oldRealm);
+            end
+            for _, oldRealm in ipairs(oldRealms) do
+                Convert(oldRealm, realm);
+            end
         end
         self.realmChecked = true;
         realm = self:GetRealm();
@@ -240,7 +249,7 @@ function AGB:GetRealm(realmName)
 
     local connected = Armory:GetConnectedRealms();
     if ( not connected or #connected == 0 ) then
-        return GetRealmName();
+        return Armory.playerRealm;
     elseif ( #connected == 1 ) then
         return connected[1];
     end
@@ -262,7 +271,7 @@ end
 
 function AGB:GetRealmDisplayName(realm)
     if ( realm == self.realm ) then
-        return GetRealmName();
+        return Armory.playerRealm;
     end
 
     local pos = realm:find(REALM_SEP);

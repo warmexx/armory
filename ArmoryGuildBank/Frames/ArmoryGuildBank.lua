@@ -123,7 +123,7 @@ function ArmoryGuildBankFrame_OnEvent(self, event, ...)
         AGB:SelectDb(self);
     elseif ( event == "PLAYER_ENTERING_WORLD" ) then
         self:UnregisterEvent("PLAYER_ENTERING_WORLD");
-        AGB.realm = GetRealmName();
+        AGB.realm = Armory.playerRealm;
         if ( IsInGuild() ) then
             Armory:ExecuteConditional(function() AGB.guild = GetGuildInfo("player"); return AGB.guild; end, ArmoryGuildBankFrame_Initialize);
         end
