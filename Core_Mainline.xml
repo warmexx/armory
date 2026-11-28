@@ -6,7 +6,6 @@
   <Script file="Core\ArmoryRaidFinder.lua"/>
   <Script file="Core\ArmorySpells.lua"/>
   <Script file="Core\ArmorySpecializations.lua"/>
-  <Script file="Core\ArmoryArtifacts.lua"/>
   <Script file="Core\ArmoryTalents.lua"/>
   <Script file="Core\ArmoryHonorTalents.lua"/>
   <Script file="Core\ArmoryTradeSkills.lua"/>

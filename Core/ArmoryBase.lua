@@ -732,6 +732,15 @@ function Armory:IsDbCompatible()
                 end
             end
 
+            for _, characters in pairs(ArmoryDB) do
+                for _, data in pairs(characters) do
+                    data.Artifacts = nil;
+                end
+            end
+            if ( ArmoryModules ) then
+                ArmoryModules.DisableArtifacts = nil;
+            end
+
             upgraded = true;
 
         -- convert from 1 to 2 (Classic; the versions of Mainline start at 50)
@@ -2436,15 +2445,6 @@ function Armory:BuffsEnabled(value)
         self:SetModule("Buffs", value);
     end
     return self:GetModule("Buffs");
-end
-
-function Armory:ArtifactsEnabled(value)
-    if ( self.isForever ) then
-        return false;
-    elseif ( value ~= nil ) then
-        self:SetModule("Artifacts", value);
-    end
-    return self:GetModule("Artifacts");
 end
 
 function Armory:HasInventory(value)

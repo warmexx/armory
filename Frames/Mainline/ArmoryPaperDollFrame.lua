@@ -446,12 +446,8 @@ function ArmoryPaperDollItemSlotButton_OnEnter(self)
 end
 
 function ArmoryPaperDollItemSlotButton_OnClick(self, button)
-    if ( self.link ) then
-        if ( button == "RightButton" and IsShiftKeyDown() ) then
-            ArmoryArtifactFrame:ShowArtifact(self.link);
-        elseif ( IsModifiedClick("CHATLINK") ) then
-            HandleModifiedItemClick(self.link);
-        end
+    if ( self.link and IsModifiedClick("CHATLINK") ) then
+        HandleModifiedItemClick(self.link);
     end
 end
 
@@ -2120,12 +2116,8 @@ function ArmoryAlternateSlotFrame_Show(parent, orientation, direction)
 end
 
 function ArmoryAlternateSlotButton_OnClick(self, button)
-    if ( self.link ) then
-        if ( button == "RightButton" and IsShiftKeyDown() ) then
-            ArmoryArtifactFrame:ShowArtifact(self.link);
-        elseif ( IsModifiedClick("CHATLINK") ) then
-            HandleModifiedItemClick(self.link);
-        end
+    if ( self.link and IsModifiedClick("CHATLINK") ) then
+        HandleModifiedItemClick(self.link);
     end
 end
 

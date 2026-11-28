@@ -57,10 +57,6 @@ local function IsMainline()
     return not Armory.isClassic;
 end
 
-local function IsRetail()
-    return Armory.isMainline and not Armory.isForever;
-end
-
 local function HasSkills()
     return Armory.isClassic or Armory.isForever;
 end
@@ -572,37 +568,6 @@ function ArmoryOptionsStatisticsModuleMixin:OnCommit()
     else
         Armory:ClearAchievements();
         Armory:ClearStatistics();
-    end
-
-    Armory:Close();
-end
-
-
-ArmoryOptionsArtifactsModuleMixin = CreateFromMixins(ArmoryOptionsModuleTemplateMixin);
-
-ArmoryOptionsArtifactsModuleMixin.IsAvailable = IsRetail;
-
-function ArmoryOptionsArtifactsModuleMixin:GetValue()
-    return Armory:ArtifactsEnabled();
-end
-
-function ArmoryOptionsArtifactsModuleMixin:SetValue(value)
-    ArmoryOptionsModuleTemplateMixin.SetValue(self, value);
-    Armory:ArtifactsEnabled(value);
-end
-
-function ArmoryOptionsArtifactsModuleMixin:OnLoad()
-    ArmoryOptionsCheckButtonTemplateMixin.OnLoad(self);
-    self:SetLabel(ARTIFACT_POWER);
-end
-
-function ArmoryOptionsArtifactsModuleMixin:OnCommit()
-    if ( not self:IsDirty() ) then
-        return;
-    end
-
-    if ( not self:GetValue() ) then
-        Armory:ClearArtifacts();
     end
 
     Armory:Close();

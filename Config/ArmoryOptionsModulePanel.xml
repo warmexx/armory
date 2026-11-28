@@ -56,40 +56,35 @@
           <Anchor point="TOPLEFT" relativeKey="$parent.PVP" relativePoint="BOTTOMLEFT" y="-8"/>
         </Anchors>
       </CheckButton>
-      <CheckButton parentKey="Skills" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsSkillsModuleMixin">
+      <CheckButton parentKey="Raid" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsRaidModuleMixin">
         <Anchors>
           <Anchor point="TOPLEFT" relativeKey="$parent.Reputation" relativePoint="BOTTOMLEFT" y="-8"/>
         </Anchors>
       </CheckButton>
-      <CheckButton parentKey="Raid" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsRaidModuleMixin">
-        <Anchors>
-          <Anchor point="TOPLEFT" relativeKey="$parent.Skills" relativePoint="BOTTOMLEFT" y="-8"/>
-        </Anchors>
-      </CheckButton>
-      <CheckButton parentKey="Currency" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsCurrencyModuleMixin">
+      <CheckButton parentKey="Buffs" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsBuffsModuleMixin">
         <Anchors>
           <Anchor point="TOPLEFT" relativeKey="$parent.Raid" relativePoint="BOTTOMLEFT" y="-8"/>
         </Anchors>
       </CheckButton>
 
-      <CheckButton parentKey="Buffs" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsBuffsModuleMixin">
+      <CheckButton parentKey="Skills" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsSkillsModuleMixin">
         <Anchors>
           <Anchor point="TOPLEFT" relativeKey="$parent.SubText" relativePoint="BOTTOMLEFT" x="400" y="-8"/>
         </Anchors>
       </CheckButton>
+      <CheckButton parentKey="Currency" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsCurrencyModuleMixin">
+        <Anchors>
+          <Anchor point="TOPLEFT" relativeKey="$parent.Skills" relativePoint="BOTTOMLEFT" y="-8"/>
+        </Anchors>
+      </CheckButton>
       <CheckButton parentKey="Achievements" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsAchievementsModuleMixin">
         <Anchors>
-          <Anchor point="TOPLEFT" relativeKey="$parent.Buffs" relativePoint="BOTTOMLEFT" y="-8"/>
+          <Anchor point="TOPLEFT" relativeKey="$parent.Currency" relativePoint="BOTTOMLEFT" y="-8"/>
         </Anchors>
       </CheckButton>
       <CheckButton parentKey="Statistics" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsStatisticsModuleMixin">
         <Anchors>
           <Anchor point="TOPLEFT" relativeKey="$parent.Achievements" relativePoint="BOTTOMLEFT" y="-8"/>
-        </Anchors>
-      </CheckButton>
-      <CheckButton parentKey="Artifacts" inherits="ArmoryOptionsCheckButtonTemplate" mixin="ArmoryOptionsArtifactsModuleMixin">
-        <Anchors>
-          <Anchor point="TOPLEFT" relativeKey="$parent.Statistics" relativePoint="BOTTOMLEFT" y="-8"/>
         </Anchors>
       </CheckButton>
     </Frames>

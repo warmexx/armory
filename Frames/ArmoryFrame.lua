@@ -31,18 +31,16 @@ local Armory, _ = Armory, nil;
 local MAX_LINE_TABS = 10;
 
 ARMORYFRAME_SUBFRAMES = { "ArmoryPaperDollFrame", "ArmoryPetFrame", "ArmoryTalentFrame", "ArmoryPVPFrame", "ArmoryOtherFrame" };
+ARMORYFRAME_MAINFRAMES = { "ArmoryFrame", "ArmoryLookupFrame", "ArmoryFindFrame" };
 if ( Armory.isClassic ) then
-    ARMORYFRAME_MAINFRAMES = { "ArmoryFrame", "ArmoryLookupFrame", "ArmoryFindFrame" };
     ARMORYFRAME_CHILDFRAMES = { "ArmoryTradeSkillFrame", "ArmoryInventoryFrame", "ArmoryQuestFrame", "ArmorySpellBookFrame", "ArmorySocialFrame" };
 else
-    ARMORYFRAME_MAINFRAMES = { "ArmoryFrame", "ArmoryLookupFrame", "ArmoryFindFrame", "ArmoryArtifactFrame" };
     ARMORYFRAME_CHILDFRAMES = { "ArmoryTradeSkillFrame", "ArmoryInventoryFrame", "ArmoryQuestFrame", "ArmorySpellBookFrame", "ArmoryAchievementFrame", "ArmorySocialFrame" };
 end
 
 ARMORYFRAME_SUBFRAME = "ArmoryPaperDollFrame";
 
 local SPELLBOOK_PLAYER = Armory.isClassic and BOOKTYPE_SPELL or Enum.SpellBookSpellBank.Player;
-local ARTIFACT_RELIC = Enum.ItemGemSubclass.Artifactrelic or false;
 local GetInventorySlotInfo = C_PaperDollInfo.GetInventorySlotInfo or GetInventorySlotInfo;
 
 ArmoryFrameTabButtonMixin = CreateFromMixins(ArmoryPanelTabButtonMixin);
@@ -898,7 +896,6 @@ function ArmoryComparisonFrame_OnUpdate(self, elapsed)
 end
 
 local compareSlots = {};
-local relicPattern = "^"..RELIC_TOOLTIP_TYPE:gsub("%%s", "(.+)").."$";
 function ArmoryShowCompareItem(tooltip, link)
     ArmoryComparisonTooltip1:Hide();
     ArmoryComparisonTooltip2:Hide();
@@ -907,38 +904,15 @@ function ArmoryShowCompareItem(tooltip, link)
         return;
     end
 
-    local equipLoc, subtype;
+    local equipLoc;
     if ( link:find("|H") ) then
-        _, _, _, equipLoc, _, _, subtype = C_Item.GetItemInfoInstant(link);
+        _, _, _, equipLoc = C_Item.GetItemInfoInstant(link);
     else
         equipLoc = link;
     end
 
     local setItemFunc;
-    if ( subtype == ARTIFACT_RELIC ) then
-        local relic = Armory:FindTooltipText(tooltip, relicPattern);
-        local relicSlotType = relic and relic:match(relicPattern);
-        if ( not relicSlotType ) then
-            return;
-        end
-
-        table.wipe(compareSlots);
-        for _, id in ipairs(Armory:GetObtainedArtifacts()) do
-            for i = 1, Armory:GetNumRelicSlots(id) do
-                if ( Armory:GetRelicSlotType(i, id) == relicSlotType ) then
-                    local relicLink = select(4, Armory:GetRelicInfo(i, id));
-                    if ( relicLink ) then
-                        table.insert(compareSlots, relicLink);
-                    end
-                end
-            end
-        end
-
-        setItemFunc = function(tooltip, link)
-            tooltip:SetHyperlink(link);
-        end
-
-    elseif ( not equipLoc ) then
+    if ( not equipLoc ) then
         return;
 
     else

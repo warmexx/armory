@@ -8,6 +8,7 @@ Thanks for using Armory. You can show your appreciation and support future devel
 - Fixes the Warband tab of the inventory, which could stay empty until you expanded or collapsed the headers (Retail)
 - Stores characters under Forever instead of per realm, because Blizzard no longer gives the realm name; characters stored under the old realm are moved, so they no longer appear twice in the character list (WoW Forever)
 - Esc closes the find window at once, instead of first leaving the search box
+- Removes the Artifacts module: the artifact window, Shift-right-click on an artifact weapon and the comparison of relics in tooltips are gone, and the stored artifacts are deleted (Retail)
 
 ## v20.0.0
 - One Armory for four versions of World of Warcraft: Retail, WoW Forever, Classic Era and Burning Crusade Anniversary now share one addon and one project page

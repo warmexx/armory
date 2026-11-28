@@ -7,12 +7,8 @@
         self:RegisterForClicks("LeftButtonUp", "RightButtonUp");
       </OnLoad>
       <OnClick>
-        if ( self.link ) then
-          if ( ArmoryArtifactFrame and button == "RightButton" and IsShiftKeyDown() ) then
-            ArmoryArtifactFrame:ShowArtifact(self.link);
-          elseif ( IsModifiedClick("CHATLINK") ) then
-            HandleModifiedItemClick(self.link);
-          end
+        if ( self.link and IsModifiedClick("CHATLINK") ) then
+          HandleModifiedItemClick(self.link);
         end
       </OnClick>
       <OnEnter>
