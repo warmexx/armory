@@ -241,6 +241,10 @@
             self:ClearFocus();
             ArmoryFindFrameEditBox_OnEnterPressed(self);
           </OnEnterPressed>
+          <OnEscapePressed>
+            self:ClearFocus();
+            ArmoryFindFrame:Hide();
+          </OnEscapePressed>
           <OnTextChanged function="ArmoryFindFrameEditBox_OnTextChanged"/>
         </Scripts>
       </EditBox>
