@@ -3,6 +3,9 @@ The project page can be found on https://www.curseforge.com/wow/addons/armory.
 
 Thanks for using Armory. You can show your appreciation and support future development by donating!
 
+## v20.0.2
+- Updated for patch 12.1.7 (Retail)
+
 ## v20.0.1
 - Fixes hiding the minimap button when Titan Panel is loaded, which no longer worked since Titan Panel's restructuring
 - Fixes the Warband tab of the inventory, which could stay empty until you expanded or collapsed the headers (Retail)
